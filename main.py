@@ -22,7 +22,7 @@ def status_line() -> str:
 
 def publish() -> None:
     line = status_line()
-    if len(line) > 140:
+    if not line.strip() or len(line) > 140 or "\n" in line:
         raise ValueError(f"status line runs {len(line)} chars, cap is 140")
     directory = os.getenv("MAKEFUN_OUTPUT_DIR") or os.getenv("OUTPUT_DIR") or "/output"
     os.makedirs(directory, exist_ok=True)
